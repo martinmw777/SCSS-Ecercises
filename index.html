@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCSS Exercises Demo</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header>
+    <h1>SCSS Exercises Demo</h1>
+    <p>This page shows how each generated SCSS style rule is being used.</p>
+  </header>
+
+  <main>
+    <!-- exercise 1: interpolation and mixin-generated button classes -->
+    <section>
+      <h2>Exercise 1 - Buttons using interpolation and a mixin</h2>
+      <p class="code-note">The classes below were generated as .btn-important, .btn-info, and .btn-success.</p>
+      <div class="demo-row">
+        <a href="#" class="btn-important">Important Button</a>
+        <a href="#" class="btn-info">Info Button</a>
+        <a href="#" class="btn-success">Success Button</a>
+      </div>
+    </section>
+
+    <!-- exercise 2: list + nth() heading sizes -->
+    <section>
+      <h2>Exercise 2 - Heading levels h6 through h10</h2>
+      <p class="code-note">These headings use a list of percentages from 100% to 140% accessed with nth().</p>
+      <h6>Heading Level 6</h6>
+      <h7>Heading Level 7</h7>
+      <h8>Heading Level 8</h8>
+      <h9>Heading Level 9</h9>
+      <h10>Heading Level 10</h10>
+    </section>
+
+    <!-- exercise 3: @each list of days -->
+    <section>
+      <h2>Exercise 3 - Day of the week themed div classes</h2>
+      <div class="day-monday">Monday theme div</div>
+      <div class="day-tuesday">Tuesday theme div</div>
+      <div class="day-wednesday">Wednesday theme div</div>
+      <div class="day-thursday">Thursday theme div</div>
+      <div class="day-friday">Friday theme div</div>
+      <div class="day-saturday">Saturday theme div</div>
+      <div class="day-sunday">Sunday theme div</div>
+    </section>
+
+    <!-- exercise 4: @for font weight classes -->
+    <section>
+      <h2>Exercise 4 - Font weight classes created with @for</h2>
+      <p class="font1">.font1 - smallest font weight</p>
+      <p class="font3">.font3</p>
+      <p class="font5">.font5</p>
+      <p class="font7">.font7</p>
+      <p class="font10">.font10 - largest font weight</p>
+    </section>
+
+    <!-- exercise 5: maps for march madness teams -->
+    <section>
+      <h2>Exercise 5 - Map-generated classes for March Madness teams</h2>
+      <div class="team-duke">Duke</div>
+      <div class="team-florida">Florida</div>
+      <div class="team-houston">Houston</div>
+      <div class="team-auburn">Auburn</div>
+    </section>
+
+    <!-- exercise 6: season variable, mixin, and glyph rule -->
+    <section class="season-spring">
+      <h2>Exercise 6 - Season glyphs after heading tags</h2>
+      <p class="code-note">The current season variable in the SCSS file is set to spring.</p>
+      <h3>Spring Heading Example</h3>
+      <h4>Another Spring Heading Example</h4>
+      <h5>Season Symbol Added After This Heading</h5>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,169 @@
+@use "sass:list";
+@use "sass:color";
+
+/*Matt Martin - SCSS Exercises*/
+
+/* exercise 1: interpolation + mixin for button classes */
+@mixin make-button($font-size, $width, $bg-colour, $name) {
+  .btn-#{$name} {
+    display: inline-block;
+    font-size: $font-size;
+    width: $width;
+    background-color: $bg-colour;
+    color: purple;
+    padding: 10px 14px;
+    border: 2px solid color.adjust($bg-colour, $lightness: -15%);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 6px;
+  }
+}
+
+@include make-button(16px, 160px, #ffd966, important);
+@include make-button(14px, 140px, #cfe2f3, info);
+@include make-button(18px, 180px, #d9ead3, success);
+
+/* exercise 2: lists + nth() + mixin for h6 through h10 */
+$heading-sizes: 100%, 110%, 120%, 130%, 140%;
+
+@mixin heading-level($level, $position) {
+  h#{$level} {
+    font-size: list.nth($heading-sizes, $position);
+    color: #1d3557;
+    margin: 8px 0;
+  }
+}
+
+@include heading-level(6, 1);
+@include heading-level(7, 2);
+@include heading-level(8, 3);
+@include heading-level(9, 4);
+@include heading-level(10, 5);
+
+/* exercise 3: @each rule with list of days and theme information */
+$days:
+  "monday" #d9edf7 #31708f "\2600",
+  "tuesday" #dff0d8 #3c763d "\2601",
+  "wednesday" #fcf8e3 #8a6d3b "\2602",
+  "thursday" #f2dede #a94442 "\2605",
+  "friday" #e8d9ff #6a1b9a "\2665",
+  "saturday" #d9f7f0 #0f766e "\2606",
+  "sunday" #ffe5d0 #b45309 "\2728";
+
+@each $day in $days {
+  .day-#{list.nth($day, 1)} {
+    background-color: list.nth($day, 2);
+    color: list.nth($day, 3);
+    border-left: 8px solid list.nth($day, 3);
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+    position: relative;
+  }
+
+  .day-#{list.nth($day, 1)}::after {
+    content: list.nth($day, 4);
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    font-size: 24px;
+  }
+}
+
+/* exercise 4: @for rule to create font weight classes */
+@for $i from 1 through 10 {
+  .font#{$i} {
+    font-weight: $i * 100;
+  }
+}
+
+/* exercise 5: maps + @each for top 4 march madness teams */
+$march-madness-teams: (
+  duke: #003087 #ffffff,
+  florida: #0021a5 #fa4616,
+  houston: #c8102e #ffffff,
+  auburn: #0c2340 #e87722
+);
+
+@each $team, $colours in $march-madness-teams {
+  .team-#{$team} {
+    color: list.nth($colours, 1);
+    background-color: list.nth($colours, 2);
+    border: 3px solid list.nth($colours, 1);
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+}
+
+/* exercise 6: season variable + mixin + @each rule for season glyphs */
+$current-season: spring;
+$season-glyphs:
+  spring "\1F338",
+  summer "\2600",
+  autumn "\1F342",
+  winter "\2744";
+
+@mixin season-heading($season) {
+  @each $name, $glyph in $season-glyphs {
+    @if $name == $season {
+      .season-#{$season} {
+        h1::after,
+        h2::after,
+        h3::after,
+        h4::after,
+        h5::after,
+        h6::after {
+          content: " #{$glyph}";
+        }
+      }
+    }
+  }
+}
+
+@include season-heading($current-season);
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f5f7fb;
+  color: #222;
+}
+
+header {
+  background: #1d3557;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.code-note {
+  background: #eef4ff;
+  border-left: 5px solid #1d3557;
+  padding: 10px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}

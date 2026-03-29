@@ -1,0 +1,348 @@
+@charset "UTF-8";
+/*Matt Martin - SCSS Exercises*/
+
+/* exercise 1: interpolation + mixin for button classes */
+.btn-important {
+  display: inline-block;
+  font-size: 16px;
+  width: 160px;
+  background-color: #ffd966;
+  color: purple;
+  padding: 10px 14px;
+  border: 2px solid rgb(255, 198, 25.5);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 6px;
+}
+
+.btn-info {
+  display: inline-block;
+  font-size: 14px;
+  width: 140px;
+  background-color: #cfe2f3;
+  color: purple;
+  padding: 10px 14px;
+  border: 2px solid rgb(145.8, 189.025, 227.7);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 6px;
+}
+
+.btn-success {
+  display: inline-block;
+  font-size: 18px;
+  width: 180px;
+  background-color: #d9ead3;
+  color: purple;
+  padding: 10px 14px;
+  border: 2px solid rgb(172.2769230769, 209.2846153846, 159.2153846154);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 6px;
+}
+
+/* exercise 2: lists + nth() + mixin for h6 through h10 */
+h6 {
+  font-size: 100%;
+  color: #1d3557;
+  margin: 8px 0;
+}
+
+h7 {
+  font-size: 110%;
+  color: #1d3557;
+  margin: 8px 0;
+}
+
+h8 {
+  font-size: 120%;
+  color: #1d3557;
+  margin: 8px 0;
+}
+
+h9 {
+  font-size: 130%;
+  color: #1d3557;
+  margin: 8px 0;
+}
+
+h10 {
+  font-size: 140%;
+  color: #1d3557;
+  margin: 8px 0;
+}
+
+/* exercise 3: @each rule with list of days and theme information */
+.day-monday {
+  background-color: #d9edf7;
+  color: #31708f;
+  border-left: 8px solid #31708f;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-monday::after {
+  content: "☀";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+.day-tuesday {
+  background-color: #dff0d8;
+  color: #3c763d;
+  border-left: 8px solid #3c763d;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-tuesday::after {
+  content: "☁";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+.day-wednesday {
+  background-color: #fcf8e3;
+  color: #8a6d3b;
+  border-left: 8px solid #8a6d3b;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-wednesday::after {
+  content: "☂";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+.day-thursday {
+  background-color: #f2dede;
+  color: #a94442;
+  border-left: 8px solid #a94442;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-thursday::after {
+  content: "★";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+.day-friday {
+  background-color: #e8d9ff;
+  color: #6a1b9a;
+  border-left: 8px solid #6a1b9a;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-friday::after {
+  content: "♥";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+.day-saturday {
+  background-color: #d9f7f0;
+  color: #0f766e;
+  border-left: 8px solid #0f766e;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-saturday::after {
+  content: "☆";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+.day-sunday {
+  background-color: #ffe5d0;
+  color: #b45309;
+  border-left: 8px solid #b45309;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.day-sunday::after {
+  content: "✨";
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 24px;
+}
+
+/* exercise 4: @for rule to create font weight classes */
+.font1 {
+  font-weight: 100;
+}
+
+.font2 {
+  font-weight: 200;
+}
+
+.font3 {
+  font-weight: 300;
+}
+
+.font4 {
+  font-weight: 400;
+}
+
+.font5 {
+  font-weight: 500;
+}
+
+.font6 {
+  font-weight: 600;
+}
+
+.font7 {
+  font-weight: 700;
+}
+
+.font8 {
+  font-weight: 800;
+}
+
+.font9 {
+  font-weight: 900;
+}
+
+.font10 {
+  font-weight: 1000;
+}
+
+/* exercise 5: maps + @each for top 4 march madness teams */
+.team-duke {
+  color: #003087;
+  background-color: #ffffff;
+  border: 3px solid #003087;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.team-florida {
+  color: #0021a5;
+  background-color: #fa4616;
+  border: 3px solid #0021a5;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.team-houston {
+  color: #c8102e;
+  background-color: #ffffff;
+  border: 3px solid #c8102e;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.team-auburn {
+  color: #0c2340;
+  background-color: #e87722;
+  border: 3px solid #0c2340;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+/* exercise 6: season variable + mixin + @each rule for season glyphs */
+.season-spring h1::after,
+.season-spring h2::after,
+.season-spring h3::after,
+.season-spring h4::after,
+.season-spring h5::after,
+.season-spring h6::after {
+  content: " 🌸🌷";
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #f5f7fb;
+  color: #222;
+}
+
+header {
+  background: #1d3557;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.code-note {
+  background: #eef4ff;
+  border-left: 5px solid #1d3557;
+  padding: 10px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/*# sourceMappingURL=practice.css.map */
